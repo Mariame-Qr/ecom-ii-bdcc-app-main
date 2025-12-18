@@ -1,0 +1,39 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Liste des Customers</h3>
+    </div>
+    <div class="card-body">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of customers">
+            <td class="fw-bold">#{{ c.id }}</td>
+            <td>
+              <div class="d-flex align-items-center">
+                <div class="avatar bg-primary text-white rounded-circle me-2 d-flex justify-content-center align-items-center" style="width: 35px; height: 35px;">
+                  {{ c.name.charAt(0).toUpperCase() }}
+                </div>
+                {{ c.name }}
+              </div>
+            </td>
+            <td class="text-muted">{{ c.email }}</td>
+            <td>
+              <button class="btn btn-success btn-sm rounded-pill px-3" (click)="getBills(c)">
+                Voir Factures
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

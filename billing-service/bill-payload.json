@@ -1,0 +1,17 @@
+{
+  "billingDate": "2023-12-17T00:00:00.000+00:00",
+  "customerId": 1,
+  "productItems": [
+    {
+      "productId": "1",
+      "quantity": 2,
+      "unitPrice": 1200
+    },
+    {
+      "productId": "2",
+      "quantity": 1,
+      "unitPrice": 900
+    }
+  ]
+}
+

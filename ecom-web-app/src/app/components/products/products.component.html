@@ -1,0 +1,107 @@
+<div class="container mt-4">
+  <!-- Formulaire d'ajout/édition -->
+  <div class="card shadow-sm border-0 mb-4" *ngIf="showForm">
+    <div class="card-header bg-light">
+      <h5 class="mb-0">{{ editMode ? 'Modifier le Produit' : 'Nouveau Produit' }}</h5>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="saveProduct()">
+        <div class="row">
+          <div class="col-md-6 mb-3" *ngIf="!editMode">
+            <label class="form-label">ID</label>
+            <input type="text" class="form-control" [(ngModel)]="currentProduct.id" name="id" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-control" [(ngModel)]="currentProduct.name" name="name" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Prix</label>
+            <input type="number" class="form-control" [(ngModel)]="currentProduct.price" name="price" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Quantité</label>
+            <input type="number" class="form-control" [(ngModel)]="currentProduct.quantity" name="quantity" required>
+          </div>
+        </div>
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
+          <button type="submit" class="btn btn-success">{{ editMode ? 'Mettre à jour' : 'Enregistrer' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center" style="background: #2ec4b6;">
+      <h4 class="mb-0">Catalogue des Produits</h4>
+      <div>
+        <button class="btn btn-light text-success fw-bold me-2" (click)="initNewProduct()">
+          <i class="bi bi-plus-lg"></i> Nouveau
+        </button>
+        <span class="badge bg-light text-dark rounded-pill">{{ products.length }} produit(s)</span>
+      </div>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">ID</th>
+            <th>Nom du Produit</th>
+            <th class="text-end">Prix</th>
+            <th class="text-center">Stock</th>
+            <th class="text-center">Promotion</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of products">
+            <td class="ps-4 fw-bold text-muted">#{{ p.id }}</td>
+            <td>
+              <div class="d-flex align-items-center">
+                <div class="rounded bg-success bg-opacity-75 me-3" style="width: 40px; height: 40px;"></div>
+                <div>
+                  <div class="fw-bold">{{ p.name }}</div>
+                  <small class="text-muted">Produit électronique</small>
+                </div>
+              </div>
+            </td>
+            <td class="text-end fw-bold text-success">
+              {{ p.price | number:'1.2-2' }} DH
+            </td>
+            <td class="text-center">
+              <span class="badge bg-warning text-dark rounded-pill px-3">{{ p.quantity }} unités</span>
+            </td>
+            <td class="text-center">
+              <span class="badge bg-info text-dark">{{ (p.promotion * 100) | number:'1.0-0' }}%</span>
+            </td>
+            <td class="text-center">
+              <div class="d-flex justify-content-center gap-2">
+                <!-- Promotion Input -->
+                <div class="input-group input-group-sm" style="width: 120px;">
+                  <input type="number" class="form-control" placeholder="0.10" #promoInput step="0.05" min="0" max="1">
+                  <button class="btn btn-outline-primary" (click)="applyPromotion(p, promoInput.value)" title="Appliquer Promo">
+                    <i class="bi bi-percent"></i>
+                  </button>
+                </div>
+
+                <!-- Edit Button -->
+                <button class="btn btn-outline-warning btn-sm" (click)="editProduct(p)" title="Modifier">
+                  <i class="bi bi-pencil"></i>
+                </button>
+
+                <!-- Delete Button -->
+                <button class="btn btn-outline-danger btn-sm" (click)="deleteProduct(p)" title="Supprimer">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+

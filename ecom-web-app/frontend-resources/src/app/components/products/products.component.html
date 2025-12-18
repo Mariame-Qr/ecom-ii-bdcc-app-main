@@ -1,0 +1,27 @@
+<div class="container">
+  <h2>Gestion des Produits & Promotions</h2>
+  <table border="1" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #e0e0e0;">
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prix</th>
+        <th>Promotion Actuelle</th>
+        <th>Action Promotion</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.price | currency:'EUR' }}</td>
+        <td>{{ (p.promotion * 100) | number:'1.0-0' }}%</td>
+        <td>
+          <input type="number" placeholder="0.10" #promoInput step="0.05" min="0" max="1">
+          <button (click)="applyPromotion(p, promoInput.value)">Appliquer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

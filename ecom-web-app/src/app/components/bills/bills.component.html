@@ -1,0 +1,56 @@
+<div class="container mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white" style="background: linear-gradient(90deg, #5e60ce 0%, #6930c3 100%);">
+      <h4 class="mb-0">
+        <i class="bi bi-receipt me-2"></i>
+        Liste des Factures <span *ngIf="customerId">- Customer ID: {{ customerId }}</span>
+      </h4>
+    </div>
+    <div class="card-body p-0">
+      <div class="p-3 text-end" *ngIf="!customerId">
+        <button class="btn btn-outline-primary btn-sm" (click)="loadBills()">
+          <i class="bi bi-arrow-clockwise"></i> Rafraîchir
+        </button>
+      </div>
+      <div class="p-3" *ngIf="customerId">
+        <a routerLink="/customers" class="text-decoration-none text-muted">
+          <i class="bi bi-arrow-left"></i> Retour aux Customers
+        </a>
+      </div>
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">ID</th>
+            <th>DATE</th>
+            <th>CUSTOMER ID</th>
+            <th>CUSTOMER NAME</th>
+            <th class="text-center">ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let bill of bills">
+            <td class="ps-4">
+              <div class="avatar bg-primary text-white rounded-circle d-flex justify-content-center align-items-center" style="width: 30px; height: 30px;">
+                {{ bill.id }}
+              </div>
+            </td>
+            <td>
+              <i class="bi bi-calendar-event me-2 text-muted"></i>
+              {{ bill.billingDate | date:'dd/MM/yyyy' }}
+            </td>
+            <td>{{ bill.customerId }}</td>
+            <td class="fw-bold">{{ bill.customer?.name || 'Chargement...' }}</td>
+            <td class="text-center">
+              <button class="btn btn-primary btn-sm rounded-pill px-3" (click)="viewDetails(bill)">
+                <i class="bi bi-file-text me-1"></i> Détails
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+

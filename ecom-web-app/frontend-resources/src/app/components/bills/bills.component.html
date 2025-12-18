@@ -1,0 +1,25 @@
+<div class="container">
+  <h2>Liste des Factures</h2>
+  <button (click)="loadBills()">Rafraîchir</button>
+  <table border="1" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+    <thead>
+      <tr style="background-color: #f2f2f2;">
+        <th>ID</th>
+        <th>Date</th>
+        <th>Client ID</th>
+        <th>Client Nom</th>
+        <th>Total Produits</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let bill of bills">
+        <td>{{ bill.id }}</td>
+        <td>{{ bill.billingDate | date:'medium' }}</td>
+        <td>{{ bill.customerId }}</td>
+        <td>{{ bill.customer?.name || 'N/A' }}</td>
+        <td>{{ bill.productItems?.length || 0 }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
